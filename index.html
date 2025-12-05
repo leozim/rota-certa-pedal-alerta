@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rota Certa | Pedal Alerta</title>
+    
+    <!-- Folha de Estilos -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Biblioteca de Mapas (Leaflet CSS) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Ícones (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HEADER DO APP -->
+    <header class="app-header">
+        <div class="logo-container">
+            <i class="fa-solid fa-location-dot logo-icon"></i>
+            <h1>Rota<span>Certa</span></h1>
+        </div>
+        <div class="user-actions">
+            <button id="btn-sos" class="sos-trigger" title="Emergência"><i class="fa-solid fa-triangle-exclamation"></i> SOS</button>
+        </div>
+    </header>
+
+    <!-- ÁREA PRINCIPAL (Views) -->
+    <main id="app-container">
+        
+        <!-- VIEW 1: MAPA (Principal) -->
+        <section id="view-map" class="view active">
+            <div id="map"></div>
+            
+            <!-- Botão Flutuante para Reportar -->
+            <button class="fab-report" onclick="openReportModal()">
+                <i class="fa-solid fa-plus"></i>
+                <span>Alertar Risco</span>
+            </button>
+
+            <!-- Legenda Rápida -->
+            <div class="map-legend">
+                <span class="badge danger"><i class="fa-solid fa-circle-exclamation"></i> Perigo</span>
+                <span class="badge safe"><i class="fa-solid fa-bicycle"></i> Rota Segura</span>
+            </div>
+        </section>
+
+        <!-- VIEW 2: FEED DE ALERTAS -->
+        <section id="view-feed" class="view hidden">
+            <div class="feed-header">
+                <h2>Alertas da Comunidade</h2>
+                <p>Últimas ocorrências em Quixadá</p>
+            </div>
+            <div id="alerts-list" class="alerts-container">
+                <!-- Inserido via JS -->
+            </div>
+        </section>
+
+        <!-- VIEW 3: PERFIL/CONFIG -->
+        <section id="view-profile" class="view hidden">
+            <div class="profile-header">
+                <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                <h3>Ciclista UFC</h3>
+                <p>Plano Gratuito</p>
+            </div>
+            <ul class="settings-list">
+                <li><i class="fa-solid fa-share-nodes"></i> Compartilhar Localização (Família) <span class="toggle-btn active"></span></li>
+                <li><i class="fa-solid fa-bell"></i> Notificações de Risco <span class="toggle-btn active"></span></li>
+                <li><i class="fa-solid fa-clock-rotate-left"></i> Meus Trajetos</li>
+                <li><i class="fa-solid fa-circle-info"></i> Suporte / Ajuda</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- BARRA DE NAVEGAÇÃO INFERIOR -->
+    <nav class="bottom-nav">
+        <button class="nav-btn active" data-target="view-map">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span>Mapa</span>
+        </button>
+        <button class="nav-btn" data-target="view-feed">
+            <i class="fa-solid fa-list-ul"></i>
+            <span>Alertas</span>
+        </button>
+        <button class="nav-btn" data-target="view-profile">
+            <i class="fa-solid fa-gear"></i>
+            <span>Perfil</span>
+        </button>
+    </nav>
+
+    <!-- MODAL DE REPORTE -->
+    <div id="modal-report" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Reportar Problema</h3>
+                <button class="close-modal" onclick="closeReportModal()">&times;</button>
+            </div>
+            <form id="form-report">
+                <label>Tipo de Risco</label>
+                <div class="risk-options">
+                    <div class="risk-option selected" data-type="buraco"><i class="fa-solid fa-road"></i> Buraco</div>
+                    <div class="risk-option" data-type="iluminacao"><i class="fa-regular fa-lightbulb"></i> Escuridão</div>
+                    <div class="risk-option" data-type="assalto"><i class="fa-solid fa-mask"></i> Segurança</div>
+                    <div class="risk-option" data-type="acidente"><i class="fa-solid fa-car-burst"></i> Acidente</div>
+                </div>
+                <label>Descrição (Opcional)</label>
+                <textarea placeholder="Ex: Buraco profundo na curva..."></textarea>
+                <button type="submit" class="btn-primary">Publicar Alerta</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL SOS (Simulação) -->
+    <div id="modal-sos" class="modal sos-modal hidden">
+        <div class="modal-content sos-content">
+            <i class="fa-solid fa-triangle-exclamation sos-icon-big"></i>
+            <h2>SOS ATIVADO</h2>
+            <p>Enviando localização para contatos de emergência e autoridades em:</p>
+            <div class="countdown">5</div>
+            <button class="btn-cancel-sos">CANCELAR ENVIO</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
